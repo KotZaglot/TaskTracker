@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -44,6 +45,13 @@ public class TaskController {
   public String invalid(MethodArgumentNotValidException error) {
     return "Некорректные поля: "
         + error.getBindingResult().getFieldErrors().stream().map(e -> e.getField()).toList();
+  }
+
+  @PutMapping("/{id}")
+  public Task edit(@PathVariable long id, @Valid @RequestBody NewTask input) {
+    return tasks
+        .edit(id, input.title().strip(), input.subject().strip(), input.dueDate())
+        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Задача не найдена"));
   }
 
   @GetMapping

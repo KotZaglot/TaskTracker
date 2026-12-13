@@ -10,6 +10,18 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: studyflow_test
+          POSTGRES_PASSWORD: studyflow-test
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 3s --health-timeout 3s --health-retries 15
+    env:
+      DB_URL: jdbc:postgresql://localhost:5432/studyflow_test
+      DB_USER: postgres
+      DB_PASSWORD: studyflow-test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
