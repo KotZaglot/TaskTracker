@@ -1,6 +1,8 @@
 package ru.studyflow;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -11,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -37,8 +40,8 @@ public class TaskController {
   }
 
   @GetMapping
-  public List<Task> list() {
-    return tasks.list();
+  public List<Task> list(@RequestParam(required = false) @Min(1) @Max(200) Integer limit) {
+    return tasks.list(limit);
   }
 
   public record Completion(@NotNull Boolean completed) {}

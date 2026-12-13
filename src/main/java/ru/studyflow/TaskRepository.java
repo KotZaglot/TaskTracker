@@ -33,8 +33,8 @@ public class TaskRepository {
         id);
   }
 
-  List<Task> list() {
-    return db.query("SELECT * FROM tasks ORDER BY due_date, id", Task::map);
+  List<Task> list(Integer limit) {
+    return db.query("SELECT * FROM tasks ORDER BY due_date, id LIMIT ?", Task::map, limit);
   }
 
   Optional<Task> changeStatus(long id, boolean completed) {

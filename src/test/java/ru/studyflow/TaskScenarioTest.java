@@ -60,6 +60,18 @@ class TaskScenarioTest {
         .andExpect(jsonPath("$[2].title").value("Late"));
   }
 
+  @Test
+  void limitsNearestTasks() throws Exception {
+    create("Late", 15);
+    create("First", 12);
+    api.perform(get("/api/tasks?limit=1"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.length()").value(1))
+        .andExpect(jsonPath("$[0].title").value("First"));
+    api.perform(get("/api/tasks?limit=0")).andExpect(status().isBadRequest());
+    api.perform(get("/api/tasks?limit=201")).andExpect(status().isBadRequest());
+  }
+
   private void complete(long id, boolean done) throws Exception {
     api.perform(
             patch("/api/tasks/{id}/status", id)
