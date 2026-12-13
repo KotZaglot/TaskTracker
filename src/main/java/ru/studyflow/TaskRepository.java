@@ -3,6 +3,7 @@ package ru.studyflow;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.dao.support.DataAccessUtils;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -24,16 +25,12 @@ public class TaskRepository {
   }
 
   Optional<Task> edit(long id, String title, String subject, LocalDate dueDate) {
-    return db
-        .query(
-            "UPDATE tasks SET title = ?, subject = ?, due_date = ? WHERE id = ? RETURNING *",
-            Task::map,
-            title,
-            subject,
-            dueDate,
-            id)
-        .stream()
-        .findFirst();
+    return updateOne(
+        "UPDATE tasks SET title = ?, subject = ?, due_date = ? WHERE id = ? RETURNING *",
+        title,
+        subject,
+        dueDate,
+        id);
   }
 
   List<Task> list() {
@@ -41,9 +38,10 @@ public class TaskRepository {
   }
 
   Optional<Task> changeStatus(long id, boolean completed) {
-    return db
-        .query("UPDATE tasks SET completed = ? WHERE id = ? RETURNING *", Task::map, completed, id)
-        .stream()
-        .findFirst();
+    return updateOne("UPDATE tasks SET completed = ? WHERE id = ? RETURNING *", completed, id);
+  }
+
+  private Optional<Task> updateOne(String sql, Object... params) {
+    return DataAccessUtils.optionalResult(db.query(sql, Task::map, params));
   }
 }
