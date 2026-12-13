@@ -23,6 +23,19 @@ public class TaskRepository {
         dueDate);
   }
 
+  Optional<Task> edit(long id, String title, String subject, LocalDate dueDate) {
+    return db
+        .query(
+            "UPDATE tasks SET title = ?, subject = ?, due_date = ? WHERE id = ? RETURNING *",
+            Task::map,
+            title,
+            subject,
+            dueDate,
+            id)
+        .stream()
+        .findFirst();
+  }
+
   List<Task> list() {
     return db.query("SELECT * FROM tasks ORDER BY due_date, id", Task::map);
   }
