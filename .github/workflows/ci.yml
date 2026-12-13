@@ -16,6 +16,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: maven
       - name: Dependencies
         run: mvn -B -ntp dependency:resolve
       - name: Lint and format
