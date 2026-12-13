@@ -5,3 +5,4 @@ CREATE TABLE IF NOT EXISTS tasks (
     due_date DATE NOT NULL,
     completed BOOLEAN NOT NULL DEFAULT FALSE
 );
+CREATE INDEX IF NOT EXISTS tasks_deadline_idx ON tasks (due_date, id);
