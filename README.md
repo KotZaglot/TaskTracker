@@ -1,8 +1,10 @@
 # StudyFlow
 
-Персональный трекер учебных задач. Студент записывает задание, видит ближайшие сроки, исправляет дату и отмечает сдачу. Планируемый стек — FastAPI, PostgreSQL, Swagger UI и Docker Compose.
+Персональный трекер учебных задач. Студент записывает задание, видит ближайшие сроки, исправляет дату и отмечает сдачу. Планируемый стек — Java 21, Spring Boot, PostgreSQL, Swagger UI и Docker Compose.
 
 ## ЛР1 · Планирование
+
+[Доска Kanban](https://github.com/users/KotZaglot/projects/1/views/1) · [Задачи](https://github.com/KotZaglot/TaskTracker/issues) · [Версия lab1](https://github.com/KotZaglot/TaskTracker/tree/lab1)
 
 | Раздел | Материалы |
 |---|---|
@@ -15,7 +17,7 @@
 
 ## Как повторить расчёты
 
-Python 3.9+, из корня проекта. Используются скрипты курса и [данные StudyFlow](docs/01-planning/data).
+Для расчётов нужен Python 3.9+. Команды выполняются из корня проекта. Используются скрипты курса и [данные StudyFlow](docs/01-planning/data).
 
 ```sh
 python scripts/release_planner.py docs/01-planning/data/backlog.csv -W 8
@@ -24,4 +26,4 @@ python scripts/pert_cpm.py docs/01-planning/data/solo.csv --deadline 8
 python scripts/monte_carlo.py --history 1 2 3 4 --backlog 4 --runs 10000 --seed 42
 ```
 
-Приложение и запуск через Docker Compose запланированы на ЛР2. До сдачи ЛР1 нужно связать истории с GitHub Issues, добавить ссылку на доску и отметить проверенную версию тегом lab1.
+Приложение и запуск через Docker Compose запланированы на ЛР2.
