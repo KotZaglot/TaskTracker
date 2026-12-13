@@ -26,4 +26,27 @@ python scripts/pert_cpm.py docs/01-planning/data/solo.csv --deadline 8
 python scripts/monte_carlo.py --history 1 2 3 4 --backlog 4 --runs 10000 --seed 42
 ```
 
-Приложение и запуск через Docker Compose запланированы на ЛР2.
+## ЛР2 · Запуск приложения
+
+Из корня проекта при запущенном Docker Desktop выполните `docker compose up`. Для пересборки после изменения кода используйте `docker compose up --build`. Отдельная установка JDK и PostgreSQL для запуска в контейнерах не требуется.
+
+- [Swagger UI](http://localhost:8080/docs) · [Состояние сервиса](http://localhost:8080/actuator/health) · [Список задач](http://localhost:8080/api/tasks)
+- [Ветки и ревью](docs/02-pipeline/branching.md) · [Измерения CI](docs/02-pipeline/ci-optimization.md) · [GitHub Actions](https://github.com/KotZaglot/TaskTracker/actions) · [Версия lab2](https://github.com/KotZaglot/TaskTracker/tree/lab2)
+
+Сервис доступен только на локальном интерфейсе. Если порт занят, задайте `APP_PORT` в локальном файле `.env`. Пароль по умолчанию предназначен для локальной разработки. Свой `DB_PASSWORD` задайте до первого запуска. PostgreSQL хранит данные в томе pgdata. Для остановки с сохранением данных используйте `docker compose down`.
+
+### Демонстрация через Swagger
+
+1. Выполните POST `/api/tasks` с примером ниже. Ответ 201 содержит ID и статус OPEN.
+2. Откройте GET `/api/tasks`. Ближайшая дата идёт первой.
+3. Выполните PATCH `/api/tasks/{id}/status` с полученным ID и телом `{"completed":true}`. Вернуть задачу в работу можно значением false.
+
+```json
+{
+  "title": "Защитить ЛР2",
+  "subject": "Методы оптимизации",
+  "dueDate": "2026-12-14"
+}
+```
+
+Для локальной проверки исходников нужны JDK 21 и Maven 3.9. Команда `mvn checkstyle:check spotless:check test` выполняет анализ, проверку формата и тесты. Редактирование задания US3 запланировано на ЛР3.
