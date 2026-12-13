@@ -24,7 +24,10 @@ class TaskControllerTest {
 
   @BeforeEach
   void setUp() {
-    api = MockMvcBuilders.standaloneSetup(new TaskController(tasks)).build();
+    api =
+        MockMvcBuilders.standaloneSetup(new TaskController(tasks))
+            .setControllerAdvice(new TaskErrors())
+            .build();
   }
 
   @Test
