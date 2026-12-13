@@ -1,0 +1,15 @@
+QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2790.96..2791.09 rows=50 width=67) (actual time=7.313..7.321 rows=50 loops=1)
+   Buffers: shared hit=636
+   ->  Sort  (cost=2790.96..2915.96 rows=50000 width=67) (actual time=7.311..7.315 rows=50 loops=1)
+         Sort Key: due_date, id
+         Sort Method: top-N heapsort  Memory: 36kB
+         Buffers: shared hit=636
+         ->  Seq Scan on tasks  (cost=0.00..1130.00 rows=50000 width=67) (actual time=0.004..2.863 rows=50000 loops=1)
+               Buffers: shared hit=630
+ Planning:
+   Buffers: shared hit=86
+ Planning Time: 0.757 ms
+ Execution Time: 7.453 ms
+(12 rows)
