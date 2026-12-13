@@ -1,0 +1,11 @@
+QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.29..4.34 rows=50 width=67) (actual time=0.021..0.210 rows=50 loops=1)
+   Buffers: shared hit=52
+   ->  Index Scan using tasks_deadline_idx on tasks  (cost=0.29..4046.28 rows=50000 width=67) (actual time=0.020..0.206 rows=50 loops=1)
+         Buffers: shared hit=52
+ Planning:
+   Buffers: shared hit=107
+ Planning Time: 0.974 ms
+ Execution Time: 0.288 ms
+(8 rows)

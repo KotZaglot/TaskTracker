@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420">
+<rect width="780" height="420" fill="#fafbff"/>
+<g font-family="Arial,sans-serif" fill="#192d47" font-size="15">
+<text x="35" y="33" font-weight="bold" font-size="20">StudyFlow · До рефакторинга</text>
+<text x="35" y="65">Сумма сложностей методов</text>
+<path d="M75 350H745" stroke="#d4ddea"/><text x="46" y="355">0</text>
+<path d="M75 306H745" stroke="#d4ddea"/><text x="46" y="311">2</text>
+<path d="M75 262H745" stroke="#d4ddea"/><text x="46" y="267">4</text>
+<path d="M75 218H745" stroke="#d4ddea"/><text x="46" y="223">6</text>
+<path d="M75 174H745" stroke="#d4ddea"/><text x="46" y="179">8</text>
+<path d="M75 130H745" stroke="#d4ddea"/><text x="46" y="135">10</text>
+<path d="M75 86H745" stroke="#d4ddea"/><text x="46" y="91">12</text>
+<text x="70" y="373">0</text>
+<text x="182" y="373">1</text>
+<text x="294" y="373">2</text>
+<text x="406" y="373">3</text>
+<text x="518" y="373">4</text>
+<text x="630" y="373">5</text>
+<text x="280" y="403">Число коммитов с изменениями</text>
+<circle cx="523" cy="108" r="6" fill="#c1471e"/>
+<text x="537" y="113">TaskController · 44</text>
+<circle cx="187" cy="284" r="6" fill="#1b7496"/>
+<text x="201" y="289">TaskStatus · 3</text>
+<circle cx="523" cy="240" r="6" fill="#c1471e"/>
+<text x="537" y="245">TaskRepository · 20</text>
+<circle cx="187" cy="306" r="6" fill="#1b7496"/>
+<text x="201" y="311">StudyFlow / Task · 2</text>
+</g></svg>

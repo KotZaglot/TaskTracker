@@ -1,0 +1,6 @@
+file,changes,complexity,hotspot,max_method,methods,lines,covered,physical
+TaskController.java,4,11,44,1,11,15,15,70
+TaskStatus.java,1,3,3,2,2,4,4,10
+TaskRepository.java,4,5,20,1,5,14,14,49
+StudyFlow.java,1,2,2,1,2,3,1,11
+Task.java,1,2,2,1,2,7,7,16
