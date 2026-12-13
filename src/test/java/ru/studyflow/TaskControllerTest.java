@@ -3,11 +3,13 @@ package ru.studyflow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.time.LocalDate;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
@@ -50,5 +52,26 @@ class TaskControllerTest {
         """))
         .andExpect(status().isUnprocessableEntity());
     verifyNoInteractions(tasks);
+  }
+
+  @Test
+  void emptyListIsAnArray() throws Exception {
+    when(tasks.list()).thenReturn(List.of());
+    api.perform(get("/api/tasks"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$").isArray())
+        .andExpect(jsonPath("$").isEmpty());
+  }
+
+  @Test
+  void returnsDatesInRepositoryOrder() throws Exception {
+    when(tasks.list())
+        .thenReturn(
+            List.of(
+                new Task(2, "First", "Java", date, TaskStatus.OPEN),
+                new Task(1, "Later", "Java", date.plusDays(1), TaskStatus.DONE)));
+    api.perform(get("/api/tasks"))
+        .andExpect(jsonPath("$[0].id").value(2))
+        .andExpect(jsonPath("$[1].id").value(1));
   }
 }
