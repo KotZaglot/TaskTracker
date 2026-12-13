@@ -1,6 +1,7 @@
 package ru.studyflow;
 
 import java.time.LocalDate;
+import java.util.List;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -19,5 +20,9 @@ public class TaskRepository {
         title,
         subject,
         dueDate);
+  }
+
+  List<Task> list() {
+    return db.query("SELECT * FROM tasks ORDER BY due_date, id", Task::map);
   }
 }
