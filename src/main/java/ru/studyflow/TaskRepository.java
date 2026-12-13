@@ -2,6 +2,7 @@ package ru.studyflow;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -24,5 +25,12 @@ public class TaskRepository {
 
   List<Task> list() {
     return db.query("SELECT * FROM tasks ORDER BY due_date, id", Task::map);
+  }
+
+  Optional<Task> changeStatus(long id, boolean completed) {
+    return db
+        .query("UPDATE tasks SET completed = ? WHERE id = ? RETURNING *", Task::map, completed, id)
+        .stream()
+        .findFirst();
   }
 }

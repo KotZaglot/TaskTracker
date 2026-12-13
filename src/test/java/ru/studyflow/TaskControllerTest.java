@@ -4,12 +4,14 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
@@ -73,5 +75,37 @@ class TaskControllerTest {
     api.perform(get("/api/tasks"))
         .andExpect(jsonPath("$[0].id").value(2))
         .andExpect(jsonPath("$[1].id").value(1));
+  }
+
+  @Test
+  void completesAndReopens() throws Exception {
+    for (boolean completed : new boolean[] {true, false}) {
+      String expected = completed ? "DONE" : "OPEN";
+      when(tasks.changeStatus(1, completed))
+          .thenReturn(Optional.of(new Task(1, "Lab", "Java", date, TaskStatus.valueOf(expected))));
+      api.perform(
+              patch("/api/tasks/1/status")
+                  .contentType("application/json")
+                  .content("{\"completed\":" + completed + "}"))
+          .andExpect(status().isOk())
+          .andExpect(jsonPath("$.status").value(expected));
+    }
+  }
+
+  @Test
+  void missingStatusIsNotReopen() throws Exception {
+    api.perform(patch("/api/tasks/1/status").contentType("application/json").content("{}"))
+        .andExpect(status().isUnprocessableEntity());
+    verifyNoInteractions(tasks);
+  }
+
+  @Test
+  void unknownTaskReturns404() throws Exception {
+    when(tasks.changeStatus(99, true)).thenReturn(Optional.empty());
+    api.perform(
+            patch("/api/tasks/99/status")
+                .contentType("application/json")
+                .content("{\"completed\":true}"))
+        .andExpect(status().isNotFound());
   }
 }
