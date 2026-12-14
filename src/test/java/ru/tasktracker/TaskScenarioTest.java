@@ -1,4 +1,4 @@
-package ru.studyflow;
+package ru.tasktracker;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -20,7 +20,7 @@ import org.springframework.transaction.annotation.Transactional;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
-@EnabledIfEnvironmentVariable(named = "DB_URL", matches = "jdbc:postgresql://.+/studyflow_test")
+@EnabledIfEnvironmentVariable(named = "DB_URL", matches = "jdbc:postgresql://.+/tasktracker_test")
 class TaskScenarioTest {
   @Autowired MockMvc api;
   @Autowired ObjectMapper mapper;

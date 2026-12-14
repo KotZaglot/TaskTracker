@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420">
 <rect width="780" height="420" fill="#fafbff"/>
 <g font-family="Arial,sans-serif" fill="#192d47" font-size="15">
-<text x="35" y="33" font-weight="bold" font-size="20">StudyFlow · До рефакторинга</text>
+<text x="35" y="33" font-weight="bold" font-size="20">TaskTracker · До рефакторинга</text>
 <text x="35" y="65">Сумма сложностей методов</text>
 <path d="M75 350H745" stroke="#d4ddea"/><text x="46" y="355">0</text>
 <path d="M75 306H745" stroke="#d4ddea"/><text x="46" y="311">2</text>
@@ -24,5 +24,5 @@
 <circle cx="523" cy="240" r="6" fill="#c1471e"/>
 <text x="537" y="245">TaskRepository · 20</text>
 <circle cx="187" cy="306" r="6" fill="#1b7496"/>
-<text x="201" y="311">StudyFlow / Task · 2</text>
+<text x="201" y="311">TaskTracker / Task · 2</text>
 </g></svg>

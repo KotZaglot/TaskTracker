@@ -1,8 +1,8 @@
 -- Use only an empty, isolated benchmark database.
 DO $$
 BEGIN
-  IF current_database() <> 'studyflow_load' OR EXISTS (SELECT 1 FROM tasks) THEN
-    RAISE EXCEPTION 'An empty studyflow_load database is required';
+  IF current_database() <> 'tasktracker_load' OR EXISTS (SELECT 1 FROM tasks) THEN
+    RAISE EXCEPTION 'An empty tasktracker_load database is required';
   END IF;
   INSERT INTO tasks(title, subject, due_date, completed)
   SELECT 'Лабораторная работа ' || n,

@@ -1,4 +1,4 @@
-# StudyFlow
+# TaskTracker
 
 Персональный трекер учебных задач. Студент записывает задание, видит ближайшие сроки, исправляет дату и отмечает сдачу. Стек — Java 21, Spring Boot, PostgreSQL, Swagger UI и Docker Compose.
 
@@ -17,7 +17,7 @@
 
 ## Как повторить расчёты
 
-Для расчётов нужен Python 3.9+. Команды выполняются из корня проекта. Используются скрипты курса и [данные StudyFlow](docs/01-planning/data).
+Для расчётов нужен Python 3.9+. Команды выполняются из корня проекта. Используются скрипты курса и [данные TaskTracker](docs/01-planning/data).
 
 ```sh
 python scripts/release_planner.py docs/01-planning/data/backlog.csv -W 8
@@ -34,6 +34,10 @@ python scripts/monte_carlo.py --history 1 2 3 4 --backlog 4 --runs 10000 --seed 
 - [Ветки и ревью](docs/02-pipeline/branching.md) · [Измерения CI](docs/02-pipeline/ci-optimization.md) · [GitHub Actions](https://github.com/KotZaglot/TaskTracker/actions) · [Версия lab2](https://github.com/KotZaglot/TaskTracker/tree/lab2)
 
 Сервис доступен только на локальном интерфейсе. Если порт занят, задайте `APP_PORT` в локальном файле `.env`. Пароль по умолчанию предназначен для локальной разработки. Свой `DB_PASSWORD` задайте до первого запуска. PostgreSQL хранит данные в томе pgdata. Для остановки с сохранением данных используйте `docker compose down`.
+
+### PostgreSQL для локальной разработки
+
+Запуск только базы — `docker compose up -d db`. В IntelliJ IDEA или DataGrip укажите `localhost:15432`, базу и пользователя `tasktracker`. Внутри Docker адрес базы — `db:5432`. Локальный том — `tasktracker_pgdata`. Для запуска Java вне Docker задайте DB_PASSWORD из локальной конфигурации.
 
 ### Демонстрация через Swagger
 

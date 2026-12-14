@@ -1,4 +1,4 @@
-package ru.studyflow;
+package ru.tasktracker;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;

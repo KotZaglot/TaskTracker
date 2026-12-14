@@ -1,23 +1,26 @@
+name: tasktracker
 services:
   db:
     image: postgres:17-alpine
     environment:
-      POSTGRES_DB: studyflow
-      POSTGRES_USER: studyflow
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-studyflow}
+      POSTGRES_DB: tasktracker
+      POSTGRES_USER: tasktracker
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-local-tasktracker}
+    ports:
+      - "127.0.0.1:15432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U studyflow -d studyflow"]
+      test: ["CMD-SHELL", "pg_isready -U tasktracker -d tasktracker"]
       interval: 3s
       timeout: 3s
       retries: 20
   app:
     build: .
     environment:
-      DB_URL: jdbc:postgresql://db:5432/studyflow
-      DB_USER: studyflow
-      DB_PASSWORD: ${DB_PASSWORD:-local-studyflow}
+      DB_URL: jdbc:postgresql://db:5432/tasktracker
+      DB_USER: tasktracker
+      DB_PASSWORD: ${DB_PASSWORD:-local-tasktracker}
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     depends_on:

@@ -14,14 +14,14 @@ jobs:
       postgres:
         image: postgres:17-alpine
         env:
-          POSTGRES_DB: studyflow_test
-          POSTGRES_PASSWORD: studyflow-test
+          POSTGRES_DB: tasktracker_test
+          POSTGRES_PASSWORD: tasktracker-test
         ports: ['5432:5432']
         options: --health-cmd "pg_isready -U postgres" --health-interval 3s --health-timeout 3s --health-retries 15
     env:
-      DB_URL: jdbc:postgresql://localhost:5432/studyflow_test
+      DB_URL: jdbc:postgresql://localhost:5432/tasktracker_test
       DB_USER: postgres
-      DB_PASSWORD: studyflow-test
+      DB_PASSWORD: tasktracker-test
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,13 +63,13 @@ jobs:
         with:
           context: .
           load: true
-          tags: studyflow:ci
+          tags: tasktracker:ci
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           cache-from: type=gha
           cache-to: type=gha,mode=max,ignore-error=true
       - name: Save tested image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: docker save studyflow:ci | gzip -1 > image.tar.gz
+        run: docker save tasktracker:ci | gzip -1 > image.tar.gz
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
@@ -103,7 +103,7 @@ jobs:
         shell: bash
         run: |
           docker load -i image.tar.gz
-          docker tag studyflow:ci "$IMAGE"
+          docker tag tasktracker:ci "$IMAGE"
           docker push "$IMAGE" | tee push.log
           DIGEST=$(grep -oE 'digest: sha256:[0-9a-f]{64}' push.log | cut -d' ' -f2)
           test -n "$DIGEST"

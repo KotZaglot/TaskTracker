@@ -1,11 +1,11 @@
-package ru.studyflow;
+package ru.tasktracker;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class StudyFlow {
+public class TaskTracker {
   public static void main(String[] args) {
-    SpringApplication.run(StudyFlow.class, args);
+    SpringApplication.run(TaskTracker.class, args);
   }
 }

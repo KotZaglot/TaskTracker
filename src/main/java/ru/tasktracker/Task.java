@@ -1,4 +1,4 @@
-package ru.studyflow;
+package ru.tasktracker;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

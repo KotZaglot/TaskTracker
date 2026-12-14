@@ -1,4 +1,4 @@
-package ru.studyflow;
+package ru.tasktracker;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
