@@ -6,7 +6,7 @@ RUN mvn -B -ntp -Dmaven.test.skip=true package
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /app/target/studyflow-*.jar app.jar
+COPY --from=build /app/target/tasktracker-*.jar app.jar
 USER 10001
 EXPOSE 8080
 ENTRYPOINT ["java","-jar","app.jar"]

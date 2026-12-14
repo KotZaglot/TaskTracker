@@ -1,4 +1,4 @@
-package ru.studyflow;
+package ru.tasktracker;
 
 public enum TaskStatus {
   OPEN,

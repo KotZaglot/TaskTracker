@@ -19,7 +19,7 @@ with open("target/quality.csv", "w", newline="", encoding="utf-8") as file:
         for src in pkg.findall("sourcefile"):
             name = src.get("name")
             path = Path("src/main/java", pkg.get("name"), name)
-            changes = len(git("log", "--no-merges", "--format=%H", "--", str(path)).splitlines())
+            changes = len(git("log", "--follow", "--no-merges", "--format=%H", "--", str(path)).splitlines())
             methods = [m for cl in pkg.findall("class") if cl.get("sourcefilename") == name
                        for m in cl.findall("method/counter[@type='COMPLEXITY']")]
             cc = [int(m.get("covered")) + int(m.get("missed")) for m in methods]

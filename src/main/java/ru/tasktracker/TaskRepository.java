@@ -1,4 +1,4 @@
-package ru.studyflow;
+package ru.tasktracker;
 
 import java.time.LocalDate;
 import java.util.List;

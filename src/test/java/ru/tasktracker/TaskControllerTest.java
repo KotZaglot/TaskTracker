@@ -1,4 +1,4 @@
-package ru.studyflow;
+package ru.tasktracker;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verifyNoInteractions;

@@ -1,4 +1,4 @@
-package ru.studyflow;
+package ru.tasktracker;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;

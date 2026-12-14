@@ -1,4 +1,4 @@
-package ru.studyflow;
+package ru.tasktracker;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

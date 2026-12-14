@@ -20,7 +20,7 @@ for name in ["before.csv", "after.csv"]:
 svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420">',
        '<rect width="780" height="420" fill="#fafbff"/>',
        '<g font-family="Arial,sans-serif" fill="#192d47" font-size="15">',
-       '<text x="35" y="33" font-weight="bold" font-size="20">StudyFlow · До рефакторинга</text>',
+       '<text x="35" y="33" font-weight="bold" font-size="20">TaskTracker · До рефакторинга</text>',
        '<text x="35" y="65">Сумма сложностей методов</text>']
 for y in range(0, 13, 2):
     pos = 350 - 22*y
