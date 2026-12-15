@@ -61,7 +61,7 @@ class TaskControllerTest {
 
   @Test
   void emptyListIsAnArray() throws Exception {
-    when(tasks.list(null)).thenReturn(List.of());
+    when(tasks.list(null, "", null, "")).thenReturn(List.of());
     api.perform(get("/api/tasks"))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$").isArray())
@@ -70,7 +70,7 @@ class TaskControllerTest {
 
   @Test
   void returnsDatesInRepositoryOrder() throws Exception {
-    when(tasks.list(null))
+    when(tasks.list(null, "", null, ""))
         .thenReturn(
             List.of(
                 new Task(2, "First", "Java", date, TaskStatus.OPEN),

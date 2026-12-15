@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,21 +34,33 @@ public class TaskController {
   }
 
   @PutMapping("/{id}")
-  public Task edit(@PathVariable long id, @Valid @RequestBody TaskInput input) {
+  public Task edit(@PathVariable("id") long id, @Valid @RequestBody TaskInput input) {
     return tasks
         .edit(id, input.title(), input.subject(), input.dueDate())
         .orElseThrow(TaskErrors::missing);
   }
 
+  @DeleteMapping("/{id}")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void delete(@PathVariable("id") long id) {
+    if (!tasks.delete(id)) {
+      throw TaskErrors.missing();
+    }
+  }
+
   @GetMapping
-  public List<Task> list(@RequestParam(required = false) @Min(1) @Max(200) Integer limit) {
-    return tasks.list(limit);
+  public List<Task> list(
+      @RequestParam(name = "limit", required = false) @Min(1) @Max(200) Integer limit,
+      @RequestParam(name = "subject", defaultValue = "") String subject,
+      @RequestParam(name = "status", required = false) TaskStatus status,
+      @RequestParam(name = "q", defaultValue = "") String q) {
+    return tasks.list(limit, subject.strip(), status, q.strip());
   }
 
   public record Completion(@NotNull Boolean completed) {}
 
   @PatchMapping("/{id}/status")
-  public Task changeStatus(@PathVariable long id, @Valid @RequestBody Completion command) {
+  public Task changeStatus(@PathVariable("id") long id, @Valid @RequestBody Completion command) {
     return tasks.changeStatus(id, command.completed()).orElseThrow(TaskErrors::missing);
   }
 }
