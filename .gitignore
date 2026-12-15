@@ -3,5 +3,6 @@ target/
 *.iml
 .env
 *.log
+/.test-db-password
 __pycache__/
 *.pyc

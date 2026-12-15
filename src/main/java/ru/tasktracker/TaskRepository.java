@@ -33,8 +33,28 @@ public class TaskRepository {
         id);
   }
 
-  List<Task> list(Integer limit) {
-    return db.query("SELECT * FROM tasks ORDER BY due_date, id LIMIT ?", Task::map, limit);
+  boolean delete(long id) {
+    return db.update("DELETE FROM tasks WHERE id = ?", id) == 1;
+  }
+
+  List<Task> list(Integer limit, String subject, TaskStatus status, String query) {
+    if (subject.isEmpty() && status == null && query.isEmpty()) {
+      return db.query("SELECT * FROM tasks ORDER BY due_date, id LIMIT ?", Task::map, limit);
+    }
+    return db.query(
+        """
+        SELECT * FROM tasks
+        WHERE (? = '' OR lower(subject) = lower(?))
+          AND completed = coalesce(?, completed)
+          AND strpos(lower(title), lower(?)) > 0
+        ORDER BY due_date, id LIMIT ?
+        """,
+        Task::map,
+        subject,
+        subject,
+        status == null ? null : status == TaskStatus.DONE,
+        query,
+        limit);
   }
 
   Optional<Task> changeStatus(long id, boolean completed) {
