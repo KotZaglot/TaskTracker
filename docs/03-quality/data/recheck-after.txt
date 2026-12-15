@@ -1,4 +1,5 @@
-QUERY PLAN                                                                
+EXPLAIN ANALYZE SELECT * FROM tasks ORDER BY due_date, id LIMIT 50;
+QUERY PLAN
 -----------------------------------------------------------------------------------------------------------------------------------------
  Limit  (cost=0.29..4.34 rows=50 width=67) (actual time=0.044..0.297 rows=50 loops=1)
    ->  Index Scan using tasks_deadline_idx on tasks  (cost=0.29..4046.29 rows=50000 width=67) (actual time=0.042..0.291 rows=50 loops=1)
